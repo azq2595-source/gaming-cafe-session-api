@@ -8,7 +8,7 @@ A simple REST API built using Python and FastAPI to retrieve gaming cafe player 
 - Filter sessions by station name.
 - Filter sessions by status.
 - Validate status values.
-- Returns clear error messages for unsupported statuses.
+- Return clear error messages for unsupported statuses.
 - Uses in-memory sample data.
 
 ## Technologies Used
@@ -19,48 +19,37 @@ A simple REST API built using Python and FastAPI to retrieve gaming cafe player 
 
 ## Project Structure
 
-```text
 gaming-cafe-session-api/
 │
 ├── main.py
 ├── requirements.txt
-└── README.md
-```
+├── README.md
+└── .gitignore
 
 ## Setup Instructions
 
 ### 1. Clone the repository
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/azq2595-source/gaming-cafe-session-api.git
 cd gaming-cafe-session-api
-```
 
 ### 2. Create a virtual environment
 
-```bash
 python -m venv venv
-```
 
 ### 3. Activate the virtual environment
 
 Windows PowerShell:
 
-```powershell
 .\venv\Scripts\Activate.ps1
-```
 
 ### 4. Install dependencies
 
-```bash
 pip install -r requirements.txt
-```
 
 ### 5. Run the application
 
-```bash
 python -m uvicorn main:app --reload
-```
 
 The API will be available at:
 
@@ -78,23 +67,26 @@ http://127.0.0.1:8000/docs
 
 Returns gaming cafe sessions.
 
+### Query Parameters
+
+| Parameter | Required | Description |
+|---|---|---|
+| station_name | No | Filters sessions by station name |
+| status | No | Filters sessions by status |
+
+Both parameters can be used together.
+
 ### Example Request 1: Get all sessions
 
-```http
 GET /sessions
-```
 
 ### Example Request 2: Filter by status
 
-```http
 GET /sessions?status=active
-```
 
 You can also filter by station name:
 
-```http
 GET /sessions?station_name=PC-01
-```
 
 ## Supported Status Values
 
@@ -102,11 +94,20 @@ GET /sessions?station_name=PC-01
 - completed
 - expired
 
-If an unsupported status is provided, the API returns HTTP 400 with a descriptive error message.
+If an unsupported status is provided, the API returns HTTP 400 Bad Request with a descriptive error message.
+
+Example:
+
+GET /sessions?status=invalid
+
+Response:
+
+{
+  "detail": "Invalid status. Allowed values are: active, completed, expired"
+}
 
 ## Sample Response
 
-```json
 {
   "total": 2,
   "sessions": [
@@ -118,7 +119,6 @@ If an unsupported status is provided, the API returns HTTP 400 with a descriptiv
     }
   ]
 }
-```
 
 ## Data Storage
 
